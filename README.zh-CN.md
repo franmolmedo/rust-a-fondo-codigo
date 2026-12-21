@@ -4,6 +4,33 @@
 
 [![验证状态](https://github.com/franmolmedo/rust-a-fondo-codigo/actions/workflows/ci.yml/badge.svg)](https://github.com/franmolmedo/rust-a-fondo-codigo/actions/workflows/ci.yml)
 
+<a href="https://www.amazon.es/dp/B0HFWLBWW7"><img align="right" src="assets/rust-a-fondo.jpg" width="136" alt="Rust a fondo · 西班牙语版"></a>
+
+**西班牙语版** · 学习何时借用值、如何在线程之间共享数据，以及怎样使用 Tokio 构建 TCP 服务。
+
+- [Kindle 完整版](https://www.amazon.es/dp/B0HFWLBWW7)
+- [纸质版第一卷 · 基础与并发](https://www.amazon.es/dp/B0HG9P5L7H)
+- [纸质版第二卷 · async、unsafe 与宏](https://www.amazon.es/dp/B0HGDLKS5Y)
+
+**[C05-E02](solutions/src/fundamentals.rs#L319-L322)** · 能否用同一个函数在向量和数组中查找名字，同时保留调用者的所有权？
+
+<details>
+<summary>查看解答</summary>
+
+```rust
+pub fn contains_name(names: &[String], wanted: &str) -> bool {
+    names.iter().any(|name| name == wanted)
+}
+```
+
+共享切片可以借用这两种集合的元素，所有权仍归调用者。
+
+```sh
+cargo test --locked -p course-solutions apis_accept_the_weakest_useful_borrow
+```
+
+</details>
+
 本仓库是《*Rust a fondo: Sin atajos: domina ownership, concurrencia, async,
 unsafe y el diseño de sistemas robustos*》的配套代码仓库。
 
@@ -135,3 +162,5 @@ cargo test -p course-solutions projects
 该许可证的适用范围内。
 
 Copyright © 2026 Francisco M. Olmedo Bueno.
+
+封面 © Francisco M. Olmedo Bueno，不适用 MIT 许可证。

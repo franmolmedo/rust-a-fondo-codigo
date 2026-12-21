@@ -4,6 +4,33 @@
 
 [![検証](https://github.com/franmolmedo/rust-a-fondo-codigo/actions/workflows/ci.yml/badge.svg)](https://github.com/franmolmedo/rust-a-fondo-codigo/actions/workflows/ci.yml)
 
+<a href="https://www.amazon.es/dp/B0HFWLBWW7"><img align="right" src="assets/rust-a-fondo.jpg" width="136" alt="Rust a fondo · スペイン語版"></a>
+
+**スペイン語版** · 値を借用するタイミング、スレッド間でデータを共有する方法、Tokio で TCP サービスを構築する手順を学べます。
+
+- [Kindle 全編](https://www.amazon.es/dp/B0HFWLBWW7)
+- [紙版 第1巻 · 基礎と並行処理](https://www.amazon.es/dp/B0HG9P5L7H)
+- [紙版 第2巻 · async、unsafe、マクロ](https://www.amazon.es/dp/B0HGDLKS5Y)
+
+**[C05-E02](solutions/src/fundamentals.rs#L319-L322)** · 所有権を移さずに、ベクタと配列の両方から名前を検索できますか？
+
+<details>
+<summary>解答を見る</summary>
+
+```rust
+pub fn contains_name(names: &[String], wanted: &str) -> bool {
+    names.iter().any(|name| name == wanted)
+}
+```
+
+共有スライスを使うと、どちらのコレクションの要素も読み取れます。所有権は呼び出し側に残ります。
+
+```sh
+cargo test --locked -p course-solutions apis_accept_the_weakest_useful_borrow
+```
+
+</details>
+
 『*Rust a fondo: Sin atajos: domina ownership, concurrencia, async, unsafe y
 el diseño de sistemas robustos*』の付属リポジトリです。
 
@@ -142,3 +169,5 @@ issue を作成し、コードブロックまたは解答の識別子、`rustc` 
 本書の原稿および出版版は、このライセンスの対象外です。
 
 Copyright © 2026 Francisco M. Olmedo Bueno.
+
+表紙 © Francisco M. Olmedo Bueno。MIT ライセンスの対象外です。

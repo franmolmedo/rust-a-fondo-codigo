@@ -4,6 +4,33 @@
 
 [![Verification](https://github.com/franmolmedo/rust-a-fondo-codigo/actions/workflows/ci.yml/badge.svg)](https://github.com/franmolmedo/rust-a-fondo-codigo/actions/workflows/ci.yml)
 
+<a href="https://www.amazon.es/dp/B0HFWLBWW7"><img align="right" src="assets/rust-a-fondo.jpg" width="136" alt="Rust a fondo · Spanish edition"></a>
+
+**Spanish edition** · Learn when to borrow, how to share data across threads and how to build a TCP service with Tokio.
+
+- [Complete Kindle book](https://www.amazon.es/dp/B0HFWLBWW7)
+- [Paperback I · Fundamentals and concurrency](https://www.amazon.es/dp/B0HG9P5L7H)
+- [Paperback II · Async, unsafe and macros](https://www.amazon.es/dp/B0HGDLKS5Y)
+
+**[C05-E02](solutions/src/fundamentals.rs#L319-L322)** · Can one function search both a vector and an array without taking ownership?
+
+<details>
+<summary>Show solution</summary>
+
+```rust
+pub fn contains_name(names: &[String], wanted: &str) -> bool {
+    names.iter().any(|name| name == wanted)
+}
+```
+
+A shared slice borrows the elements of either collection. The caller keeps both collections.
+
+```sh
+cargo test --locked -p course-solutions apis_accept_the_weakest_useful_borrow
+```
+
+</details>
+
 Companion repository for *Rust a fondo: Sin atajos: domina ownership,
 concurrencia, async, unsafe y el diseño de sistemas robustos*.
 
@@ -144,3 +171,5 @@ The manuscript and published editions of the book are not covered by this
 license.
 
 Copyright © 2026 Francisco M. Olmedo Bueno.
+
+Cover artwork © Francisco M. Olmedo Bueno, outside the MIT license.

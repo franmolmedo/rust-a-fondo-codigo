@@ -4,6 +4,33 @@
 
 [![Verificación](https://github.com/franmolmedo/rust-a-fondo-codigo/actions/workflows/ci.yml/badge.svg)](https://github.com/franmolmedo/rust-a-fondo-codigo/actions/workflows/ci.yml)
 
+<a href="https://www.amazon.es/dp/B0HFWLBWW7"><img align="right" src="assets/rust-a-fondo.jpg" width="136" alt="Rust a fondo · Libro en español"></a>
+
+**Libro en español** · Aprende cuándo pedir prestado un valor, cómo compartir datos entre hilos y cómo construir un servicio TCP con Tokio.
+
+- [Kindle · Obra completa](https://www.amazon.es/dp/B0HFWLBWW7)
+- [Papel I · Fundamentos y concurrencia](https://www.amazon.es/dp/B0HG9P5L7H)
+- [Papel II · Async, unsafe y macros](https://www.amazon.es/dp/B0HGDLKS5Y)
+
+**[C05-E02](solutions/src/fundamentals.rs#L319-L322)** · ¿Puedes buscar un nombre tanto en un vector como en un array sin tomar posesión de ninguno?
+
+<details>
+<summary>Ver solución</summary>
+
+```rust
+pub fn contains_name(names: &[String], wanted: &str) -> bool {
+    names.iter().any(|name| name == wanted)
+}
+```
+
+Un slice compartido permite leer los elementos de ambas colecciones. Quien llama conserva la propiedad.
+
+```sh
+cargo test --locked -p course-solutions apis_accept_the_weakest_useful_borrow
+```
+
+</details>
+
 Repositorio complementario de *Rust a fondo: Sin atajos: domina ownership,
 concurrencia, async, unsafe y el diseño de sistemas robustos*.
 
@@ -145,3 +172,5 @@ El código de este repositorio se distribuye bajo la [licencia MIT](LICENSE).
 El manuscrito y las ediciones del libro no quedan cubiertos por esta licencia.
 
 Copyright © 2026 Francisco M. Olmedo Bueno.
+
+Cubierta © Francisco M. Olmedo Bueno, fuera de la licencia MIT.
