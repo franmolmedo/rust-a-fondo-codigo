@@ -31,6 +31,8 @@ cargo test --locked -p course-solutions apis_accept_the_weakest_useful_borrow
 
 </details>
 
+[Cinco prácticas guiadas en español](practicas/README.md)
+
 Repositorio complementario de *Rust a fondo: Sin atajos: domina ownership,
 concurrencia, async, unsafe y el diseño de sistemas robustos*.
 

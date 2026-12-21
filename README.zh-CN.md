@@ -31,6 +31,8 @@ cargo test --locked -p course-solutions apis_accept_the_weakest_useful_borrow
 
 </details>
 
+[五个西班牙语练习](practicas/README.md)
+
 本仓库是《*Rust a fondo: Sin atajos: domina ownership, concurrencia, async,
 unsafe y el diseño de sistemas robustos*》的配套代码仓库。
 
