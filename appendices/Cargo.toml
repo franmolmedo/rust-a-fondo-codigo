@@ -1,6 +1,6 @@
 [workspace]
-members = ["first-steps", "lab", "native-checksum", "loom-model", "inventory-cli", "sum-service", "portable-core"]
-exclude = ["fuzz"]
+members = ["first-steps", "lab", "native-checksum", "loom-model", "inventory-cli", "stock-cli", "stock-store", "stock-service", "stock-perf", "stock-wasm", "sum-service", "portable-core"]
+exclude = ["fuzz", "stock-firmware", "stock-python"]
 resolver = "3"
 
 [workspace.package]

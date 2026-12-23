@@ -1,2 +1,2 @@
 thread::spawn  exige F: Send + 'static   (el hilo puede sobrevivir a quien lo crea)
-scope.spawn    exige F: Send + 'scope    (el hilo termina antes de salir del ámbito)
+scope.spawn    exige F: Send + 'scope    (la closure termina antes de salir del ámbito)

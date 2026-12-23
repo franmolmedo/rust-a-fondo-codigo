@@ -18,7 +18,7 @@ jobs:
       matrix:
         os: [windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 40
     defaults:
       run:
         working-directory: code/appendices
@@ -33,9 +33,9 @@ jobs:
         run: python verify.py --check-docs
       - name: Verify native workspace
         run: python verify.py
-      - name: Check the no_std target
+      - name: Check the additional targets
         run: |
-          rustup target add thumbv7em-none-eabihf --toolchain 1.95.0
+          rustup target add thumbv7em-none-eabihf wasm32-unknown-unknown --toolchain 1.95.0
           python advanced.py --cross
       - name: Build native application package
         run: python package.py --version 0.1.0

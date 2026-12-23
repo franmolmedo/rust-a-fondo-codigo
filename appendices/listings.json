@@ -2,7 +2,12 @@
   "schema": 2,
   "corpora": {
     "lab/doctests.md": "5268bd52e3bd838eca8bc1c78a9b1c4eae45fa8fd33f4376fa1a34f0c2d08747",
-    "portable-core/doctests.md": "a1c08b4aac4fccc6f6079d84b85aa94f95529f4dc7c90ba34a8734e8beb39c2c"
+    "portable-core/doctests.md": "a1c08b4aac4fccc6f6079d84b85aa94f95529f4dc7c90ba34a8734e8beb39c2c",
+    "stock-cli/doctests.md": "71713e8e5e7e7c130c7264c11f3f12d3121bc1dc72bed1124877f16c69d52d9a",
+    "stock-store/doctests.md": "ea1d63aaca268d35672db84676135fd4eb40e64936dcffaef5d7305bd51f81d1",
+    "stock-service/doctests.md": "91d6403c4615d8975acb1ff721ee27f76bd181e72152023345db14ce7228a84d",
+    "stock-perf/doctests.md": "f6b121349f875b64e5b581e2a0bcde32f3a99d9e64d47b677279002a37364caf",
+    "stock-wasm/doctests.md": "17bfd2c40977a0680ebd88a0b4b2458ea98c75f94312a0c8edf609bb2cc1139e"
   },
   "listings": [
     {
@@ -628,6 +633,526 @@
       "tag": "console",
       "sha256": "bc2077a3ee8d0ea99dc1aec94170bb977ea1da73f7ded56e01545664c916bd13",
       "body": "rustup target add thumbv7em-none-eabihf --toolchain 1.95.0\ncargo build -p portable-core --lib --target thumbv7em-none-eabihf --locked\ncargo build -p portable-core --lib --features alloc --target thumbv7em-none-eabihf --locked\n"
+    },
+    {
+      "id": "AP-H-B001",
+      "source": "67.Apendice-H-Elegir-y-mantener-dependencias.md",
+      "line": 68,
+      "tag": "console",
+      "sha256": "ba06479ddfad16f5d5265fe36ea513a3bd3cb3d2e45f845895b99c60f14a1863",
+      "body": "cargo info axum\n"
+    },
+    {
+      "id": "AP-H-B002",
+      "source": "67.Apendice-H-Elegir-y-mantener-dependencias.md",
+      "line": 93,
+      "tag": "toml",
+      "sha256": "e83990b45c84a82f2ca3312baba898acb9081e1d42a4bd6c4fbbe916bceb62b0",
+      "body": "[dependencies]\nsqlx = { version = \"0.9\", default-features = false, features = [\"runtime-tokio\", \"sqlite\", \"macros\", \"migrate\"] }\n"
+    },
+    {
+      "id": "AP-H-B003",
+      "source": "67.Apendice-H-Elegir-y-mantener-dependencias.md",
+      "line": 104,
+      "tag": "console",
+      "sha256": "7dd1a8e18964ef3cc503199146a04f5f37e77245963b820edb3886fa8f16b31a",
+      "body": "cargo update --dry-run --verbose\n"
+    },
+    {
+      "id": "AP-H-B004",
+      "source": "67.Apendice-H-Elegir-y-mantener-dependencias.md",
+      "line": 114,
+      "tag": "console",
+      "sha256": "ee92d2a922ffa5ad834d5228d534a67cb5a8790359dce95b6fde52bab81c718f",
+      "body": "cargo tree -p stock-service --duplicates --locked\ncargo tree --workspace --invert pin-project-lite --locked\n"
+    },
+    {
+      "id": "AP-H-B005",
+      "source": "67.Apendice-H-Elegir-y-mantener-dependencias.md",
+      "line": 133,
+      "tag": "console",
+      "sha256": "1282b8f75dbc706522633a1e798d2ceb49e9f32b7de2aa434ad2ddf6b0d5a7be",
+      "body": "cargo install cargo-audit --locked\ncargo audit\n"
+    },
+    {
+      "id": "AP-H-B006",
+      "source": "67.Apendice-H-Elegir-y-mantener-dependencias.md",
+      "line": 140,
+      "tag": "text",
+      "sha256": "589c1a78e904bbaaaf65c9242b0f757bd1bf9e0f8416c3493a908e0dbf811426",
+      "body": "Crate:     tokio\nVersion:   1.53.1\nWarning:   unsound\nTitle:     `AsyncFd::new` and related constructors violate I/O safety\nDate:      2026-10-13\nID:        RUSTSEC-2026-0386\n\nCrate:     pin-project-lite\nVersion:   0.2.17\nWarning:   yanked\n"
+    },
+    {
+      "id": "AP-H-B007",
+      "source": "67.Apendice-H-Elegir-y-mantener-dependencias.md",
+      "line": 162,
+      "tag": "console",
+      "sha256": "57728af614f2225a139ea3423636828fec51721f3d330dfe103c5a8b482a673b",
+      "body": "cargo update -p tokio -p pin-project-lite\ncargo test --workspace --locked\n"
+    },
+    {
+      "id": "AP-H-B008",
+      "source": "67.Apendice-H-Elegir-y-mantener-dependencias.md",
+      "line": 175,
+      "tag": "toml",
+      "sha256": "a366285daf8776eed2fb8ef5e730a56fe83c16b3acd3a5b26edca02f6601fb1e",
+      "body": "[graph]\nall-features = true\n\n[advisories]\nunmaintained = \"workspace\"\nyanked = \"deny\"\n\n[licenses]\nallow = [\"Apache-2.0\", \"BSD-3-Clause\", \"MIT\", \"Unicode-3.0\", \"Zlib\"]\nconfidence-threshold = 0.9\n\n[bans]\nmultiple-versions = \"warn\"\nwildcards = \"deny\"\nallow-wildcard-paths = true\n\n[sources]\nunknown-registry = \"deny\"\nunknown-git = \"deny\"\n"
+    },
+    {
+      "id": "AP-H-B009",
+      "source": "67.Apendice-H-Elegir-y-mantener-dependencias.md",
+      "line": 197,
+      "tag": "console",
+      "sha256": "2d6f034480a23961d0ae91b1991693abc271f771c725505cc8196265e0fc6962",
+      "body": "cargo install cargo-deny --locked\ncargo deny check\n"
+    },
+    {
+      "id": "AP-I-B001",
+      "source": "68.Apendice-I-Una-CLI-profesional.md",
+      "line": 25,
+      "tag": "toml",
+      "sha256": "a0973e1a88627a1f7994263470a740049bd8726f4cecfd2bd69063ad6bc16192",
+      "body": "[dependencies]\nanyhow = \"1\"\nclap = { version = \"4.6\", features = [\"derive\", \"env\"] }\nrust-appendix-lab = { path = \"../lab\" }\nserde = { version = \"1\", features = [\"derive\"] }\nserde_json = \"1\"\nthiserror = \"2\"\ntoml = \"1\"\n"
+    },
+    {
+      "id": "AP-I-B002",
+      "source": "68.Apendice-I-Una-CLI-profesional.md",
+      "line": 52,
+      "tag": "rust",
+      "sha256": "a5525999650aa5c854989baf77017f88096a47563d4dd74e7cf559d2608b3eec",
+      "body": "use clap::{Parser, Subcommand};\nuse std::path::PathBuf;\n\n#[derive(Debug, Parser)]\n#[command(name = \"stock\")]\nstruct Cli {\n    #[command(subcommand)]\n    command: Command,\n}\n\n#[derive(Debug, Subcommand)]\nenum Command {\n    Summary {\n        input: PathBuf,\n    },\n    Low {\n        input: PathBuf,\n        #[arg(long, value_parser = clap::value_parser!(u64).range(1..))]\n        below: Option<u64>,\n    },\n    Check {\n        #[arg(required = true)]\n        inputs: Vec<PathBuf>,\n    },\n}\n\nlet cli = Cli::try_parse_from([\"stock\", \"low\", \"a.csv\", \"--below\", \"8\"]).unwrap();\nassert!(matches!(cli.command, Command::Low { below: Some(8), .. }));\n\nassert!(Cli::try_parse_from([\"stock\", \"low\", \"a.csv\", \"--below\", \"0\"]).is_err());\nassert!(Cli::try_parse_from([\"stock\", \"check\"]).is_err());\n"
+    },
+    {
+      "id": "AP-I-B003",
+      "source": "68.Apendice-I-Una-CLI-profesional.md",
+      "line": 96,
+      "tag": "console",
+      "sha256": "de329192bf83fa08523fa3bac54330e23cb1596ef96030d4f070f97879fb97cb",
+      "body": "cargo run -p stock-cli --locked -- summary stock-cli/fixtures/inventory.csv\ncargo run -p stock-cli --locked -- low stock-cli/fixtures/inventory.csv --below 5\ncargo run -p stock-cli --locked -- low --help\n"
+    },
+    {
+      "id": "AP-I-B004",
+      "source": "68.Apendice-I-Una-CLI-profesional.md",
+      "line": 104,
+      "tag": "text",
+      "sha256": "e1a3be57278df53875a59f7cc12c0b77b2e5e7cf9806ae8a33a96f3466d21534",
+      "body": "adaptador,4\n"
+    },
+    {
+      "id": "AP-I-B005",
+      "source": "68.Apendice-I-Una-CLI-profesional.md",
+      "line": 130,
+      "tag": "toml",
+      "sha256": "c17d76ee22efbe6cd3c1a26410861beeb1a3e640ad689eabf710190464c7a71f",
+      "body": "format = \"json\"\nlow_stock = 6\n\n[limits]\ndistinct_items = 100\n"
+    },
+    {
+      "id": "AP-I-B006",
+      "source": "68.Apendice-I-Una-CLI-profesional.md",
+      "line": 140,
+      "tag": "rust",
+      "sha256": "10c1acdd468f81817fc99dcbaca72a7cb04ececcf71d045cd87dedbcd6defabc",
+      "body": "use serde::Deserialize;\nuse std::num::NonZeroU64;\n\n#[derive(Debug, Deserialize)]\n#[serde(default, deny_unknown_fields)]\nstruct Config {\n    low_stock: NonZeroU64,\n}\n\nimpl Default for Config {\n    fn default() -> Self {\n        Self { low_stock: NonZeroU64::new(5).unwrap() }\n    }\n}\n\nlet config: Config = toml::from_str(\"\").unwrap();\nassert_eq!(config.low_stock.get(), 5);\n\nlet error = toml::from_str::<Config>(\"low_stok = 9\").unwrap_err();\nassert!(error.to_string().contains(\"unknown field `low_stok`\"));\n\nassert!(toml::from_str::<Config>(\"low_stock = 0\").is_err());\n"
+    },
+    {
+      "id": "AP-I-B007",
+      "source": "68.Apendice-I-Una-CLI-profesional.md",
+      "line": 180,
+      "tag": "rust",
+      "sha256": "8f171cd59ad0e4a65948c69d287b388529b90088c3e212221e2cba834e30a51e",
+      "body": "use anyhow::Context;\nuse std::fs::File;\n\nfn open(path: &str) -> anyhow::Result<File> {\n    File::open(path).with_context(|| format!(\"cannot open {path}\"))\n}\n\nlet error = open(\"missing/stock.csv\").unwrap_err();\nassert_eq!(error.to_string(), \"cannot open missing/stock.csv\");\nassert_eq!(error.chain().count(), 2);\nassert!(error.downcast_ref::<std::io::Error>().is_some());\n"
+    },
+    {
+      "id": "AP-I-B008",
+      "source": "68.Apendice-I-Una-CLI-profesional.md",
+      "line": 198,
+      "tag": "text",
+      "sha256": "bb947e887616fec31234b13eec8b4b591c8dd0330c527dfaa21d1d25656cf251",
+      "body": "stock: cannot import stock-cli/fixtures/invalid.csv: line 2: quantity must fit in u64: quantity must fit in u64: invalid digit found in string\n"
+    },
+    {
+      "id": "AP-I-B009",
+      "source": "68.Apendice-I-Una-CLI-profesional.md",
+      "line": 208,
+      "tag": "console",
+      "sha256": "91af2f65c39a10b828940a32d44b68d560cd38cf9c49cb445ae77ee60333c3f7",
+      "body": "cargo run -p stock-cli --locked -- summary stock-cli/fixtures/inventory.csv --format json\n"
+    },
+    {
+      "id": "AP-I-B010",
+      "source": "68.Apendice-I-Una-CLI-profesional.md",
+      "line": 212,
+      "tag": "json",
+      "sha256": "0059c3e2908a241abae5d6e012d5aa950d30b2dddcfc4e1add842a4fe9e04d34",
+      "body": "{\"items\":[{\"name\":\"adaptador\",\"quantity\":4},{\"name\":\"cable\",\"quantity\":7}]}\n"
+    },
+    {
+      "id": "AP-I-B011",
+      "source": "68.Apendice-I-Una-CLI-profesional.md",
+      "line": 224,
+      "tag": "console",
+      "sha256": "46cf407499a6333b66cda5d496743290c7830f3a8df1fa76baea328b0c5abc92",
+      "body": "cargo run -p stock-cli --locked -- check stock-cli/fixtures/invalid.csv stock-cli/fixtures/inventory.csv\n"
+    },
+    {
+      "id": "AP-I-B012",
+      "source": "68.Apendice-I-Una-CLI-profesional.md",
+      "line": 240,
+      "tag": "console",
+      "sha256": "699927821068dd889aa54b87ce3291ba709261ac85a77e153ea35023f3b75488",
+      "body": "cargo test -p stock-cli --locked\n"
+    },
+    {
+      "id": "AP-J-B001",
+      "source": "69.Apendice-J-Datos-persistentes.md",
+      "line": 35,
+      "tag": "toml",
+      "sha256": "85924c0dc768720cb9cf122a8863dede97c5a3716f762a8ffcbf2fc9f5795a0a",
+      "body": "[dependencies]\nsqlx = { version = \"0.9\", default-features = false, features = [\"runtime-tokio\", \"sqlite\", \"macros\", \"migrate\"] }\nthiserror = \"2\"\ntokio = { version = \"1.52\", features = [\"rt-multi-thread\", \"macros\"] }\n"
+    },
+    {
+      "id": "AP-J-B002",
+      "source": "69.Apendice-J-Datos-persistentes.md",
+      "line": 48,
+      "tag": "sql",
+      "sha256": "7df8486c06aaf679ec3b04865a50afa5d5dc1052ef57722806c14c7174c01a85",
+      "body": "CREATE TABLE items (\n    name TEXT PRIMARY KEY,\n    quantity INTEGER NOT NULL CHECK (quantity >= 0)\n) STRICT;\n"
+    },
+    {
+      "id": "AP-J-B003",
+      "source": "69.Apendice-J-Datos-persistentes.md",
+      "line": 59,
+      "tag": "sql",
+      "sha256": "0b97698c7dbe931b2ac2e208224337a0fa070cc8cebb0f9e1249910ad188992c",
+      "body": "CREATE TABLE imports (\n    key TEXT PRIMARY KEY,\n    report TEXT NOT NULL\n) STRICT;\n"
+    },
+    {
+      "id": "AP-J-B004",
+      "source": "69.Apendice-J-Datos-persistentes.md",
+      "line": 91,
+      "tag": "rust",
+      "sha256": "7f6ba599c710e8bf1cd1ec250c66669ad03e4a401cef64e739108d39bb363b10",
+      "body": "use sqlx::sqlite::SqlitePool;\n\nasync fn quantity(pool: &SqlitePool, name: &str) -> sqlx::Result<Option<i64>> {\n    sqlx::query_scalar(\"SELECT quantity FROM items WHERE name = ?1\")\n        .bind(name)\n        .fetch_optional(pool)\n        .await\n}\n\n#[tokio::main(flavor = \"current_thread\")]\nasync fn main() -> sqlx::Result<()> {\n    let pool = SqlitePool::connect(\"sqlite::memory:\").await?;\n    sqlx::query(\"CREATE TABLE items (name TEXT PRIMARY KEY, quantity INTEGER NOT NULL) STRICT\")\n        .execute(&pool)\n        .await?;\n    sqlx::query(\"INSERT INTO items VALUES (?1, ?2)\")\n        .bind(\"cable\")\n        .bind(7)\n        .execute(&pool)\n        .await?;\n\n    assert_eq!(quantity(&pool, \"cable\").await?, Some(7));\n    assert_eq!(quantity(&pool, \"' OR 1 = 1 --\").await?, None);\n    Ok(())\n}\n"
+    },
+    {
+      "id": "AP-J-B005",
+      "source": "69.Apendice-J-Datos-persistentes.md",
+      "line": 121,
+      "tag": "rust,compile_fail",
+      "sha256": "ebc8ca372b637bdb693901c1f4a23145e005d6145ff8680777e4e709512395ca",
+      "body": "let name = String::from(\"cable\");\nlet sql = format!(\"SELECT quantity FROM items WHERE name = '{name}'\");\nlet query = sqlx::query::<sqlx::Sqlite>(&sql);\n"
+    },
+    {
+      "id": "AP-J-B006",
+      "source": "69.Apendice-J-Datos-persistentes.md",
+      "line": 135,
+      "tag": "rust",
+      "sha256": "87a81b964bef729b425d05623a47c030998a6be8d134f759dfa91cc8f1a4d0e2",
+      "body": "let quantity: u64 = 9_223_372_036_854_775_808;\nassert!(i64::try_from(quantity).is_err());\n\nlet stored: i64 = 7;\nassert_eq!(u64::try_from(stored), Ok(7));\n"
+    },
+    {
+      "id": "AP-J-B007",
+      "source": "69.Apendice-J-Datos-persistentes.md",
+      "line": 173,
+      "tag": "sql",
+      "sha256": "06c471cc552a2cfd9060f63cdc8cd32b214ab7bc901c956c270553410cefc9db",
+      "body": "UPDATE items SET quantity = quantity - ?1\nWHERE name = ?2 AND quantity >= ?1\nRETURNING quantity\n"
+    },
+    {
+      "id": "AP-J-B008",
+      "source": "69.Apendice-J-Datos-persistentes.md",
+      "line": 187,
+      "tag": "console",
+      "sha256": "5ef4ff8475320191687e09d818ff4c7b1ef397f1314190eb5be36b4190170421",
+      "body": "cargo run -p stock-store --locked -- --database stock.db import lunes stock-store/fixtures/monday.csv\ncargo run -p stock-store --locked -- --database stock.db import lunes stock-store/fixtures/monday.csv\ncargo run -p stock-store --locked -- --database stock.db import martes stock-store/fixtures/tuesday.csv\ncargo run -p stock-store --locked -- --database stock.db withdraw cable 4\ncargo run -p stock-store --locked -- --database stock.db withdraw cable 40\ncargo run -p stock-store --locked -- --database stock.db list\n"
+    },
+    {
+      "id": "AP-J-B009",
+      "source": "69.Apendice-J-Datos-persistentes.md",
+      "line": 198,
+      "tag": "text",
+      "sha256": "9bb2b54e32ed9c68562763c3558f510a2a845944ab465440ca30aacfc32e1e46",
+      "body": "lunes: 2 items imported\nlunes: already imported\nmartes: 2 items imported\ncable,11\nstock-db: only 11 units of cable are available\nadaptador,2\ncable,11\ntornillo,100\n"
+    },
+    {
+      "id": "AP-J-B010",
+      "source": "69.Apendice-J-Datos-persistentes.md",
+      "line": 215,
+      "tag": "console",
+      "sha256": "c8cf56565d68ee4ed4430d57c8d8fb25b49038f329ceb4035488ba5d312c45b5",
+      "body": "cargo test -p stock-store --locked\n"
+    },
+    {
+      "id": "AP-K-B001",
+      "source": "70.Apendice-K-Servicio-y-cliente-HTTP.md",
+      "line": 23,
+      "tag": "toml",
+      "sha256": "7e3e18e51ac48a7a05411642c77d5a2dce50c9cd92b07aff431e495602c23887",
+      "body": "[dependencies]\naxum = \"0.8\"\nprometheus-client = \"0.26\"\nreqwest = { version = \"0.13\", default-features = false, features = [\"json\"] }\nserde = { version = \"1\", features = [\"derive\"] }\nstock-store = { path = \"../stock-store\" }\ntokio = { version = \"1.52\", features = [\"rt-multi-thread\", \"macros\", \"net\", \"signal\", \"time\"] }\ntower-http = { version = \"0.7\", features = [\"timeout\", \"trace\"] }\ntracing = \"0.1\"\n"
+    },
+    {
+      "id": "AP-K-B002",
+      "source": "70.Apendice-K-Servicio-y-cliente-HTTP.md",
+      "line": 52,
+      "tag": "rust",
+      "sha256": "f9453a294b62c63736437563f4ca09c53f5d9f06c3ef2c3411db34a29e3a2a02",
+      "body": "use std::num::NonZeroU64;\n\nuse axum::body::Body;\nuse axum::extract::Path;\nuse axum::http::{Request, StatusCode};\nuse axum::routing::post;\nuse axum::{Json, Router};\nuse serde::{Deserialize, Serialize};\nuse tower::ServiceExt;\n\n#[derive(Deserialize)]\n#[serde(deny_unknown_fields)]\nstruct Withdrawal {\n    amount: NonZeroU64,\n}\n\n#[derive(Serialize)]\nstruct Item {\n    name: String,\n    quantity: u64,\n}\n\nasync fn withdraw(\n    Path(name): Path<String>,\n    Json(withdrawal): Json<Withdrawal>,\n) -> Result<Json<Item>, StatusCode> {\n    let quantity = 7_u64\n        .checked_sub(withdrawal.amount.get())\n        .ok_or(StatusCode::CONFLICT)?;\n    Ok(Json(Item { name, quantity }))\n}\n\n#[tokio::main(flavor = \"current_thread\")]\nasync fn main() {\n    let app = Router::new().route(\"/items/{name}/withdrawals\", post(withdraw));\n    for (body, expected) in [\n        (r#\"{\"amount\":4}\"#, StatusCode::OK),\n        (r#\"{\"amount\":8}\"#, StatusCode::CONFLICT),\n        (r#\"{\"amount\":0}\"#, StatusCode::UNPROCESSABLE_ENTITY),\n        (\"{\", StatusCode::BAD_REQUEST),\n    ] {\n        let request = Request::post(\"/items/cable/withdrawals\")\n            .header(\"content-type\", \"application/json\")\n            .body(Body::from(body))\n            .unwrap();\n        let response = app.clone().oneshot(request).await.unwrap();\n        assert_eq!(response.status(), expected);\n    }\n}\n"
+    },
+    {
+      "id": "AP-K-B003",
+      "source": "70.Apendice-K-Servicio-y-cliente-HTTP.md",
+      "line": 122,
+      "tag": "json",
+      "sha256": "bc1e8dd64a60030c98100f1becaedd102c16bfba6da458f60a79ef5ddf8f3275",
+      "body": "{\"code\":\"insufficient_stock\",\"message\":\"only 6 units of cable are available\"}\n"
+    },
+    {
+      "id": "AP-K-B004",
+      "source": "70.Apendice-K-Servicio-y-cliente-HTTP.md",
+      "line": 148,
+      "tag": "console",
+      "sha256": "2fc4761dbb8bb3024ad42ac76ae4e08e77ca6e19d5b11aa75bfc06a327ff9fc5",
+      "body": "cargo run -p stock-service --bin stock-server --locked -- --database stock.db\n"
+    },
+    {
+      "id": "AP-K-B005",
+      "source": "70.Apendice-K-Servicio-y-cliente-HTTP.md",
+      "line": 154,
+      "tag": "console",
+      "sha256": "140f5ac7fb254d082f63c819342579d4c8fbce96312de6b2cb3a5160d724401f",
+      "body": "cargo run -p stock-service --bin stock-client --locked -- import lunes stock-store/fixtures/monday.csv\ncargo run -p stock-service --bin stock-client --locked -- withdraw cable 4\ncargo run -p stock-service --bin stock-client --locked -- withdraw cable 40\ncargo run -p stock-service --bin stock-client --locked -- list\n"
+    },
+    {
+      "id": "AP-K-B006",
+      "source": "70.Apendice-K-Servicio-y-cliente-HTTP.md",
+      "line": 163,
+      "tag": "text",
+      "sha256": "a9faaa9bc8c9618f1143e2f05b9f16a9e05651d89589207c23768d6dbd84e139",
+      "body": "lunes: applied=true\ncable,6\nError: the service answered 409 Conflict: only 6 units of cable are available\nadaptador,2\ncable,6\n"
+    },
+    {
+      "id": "AP-K-B007",
+      "source": "70.Apendice-K-Servicio-y-cliente-HTTP.md",
+      "line": 202,
+      "tag": "rust",
+      "sha256": "8a51389bc8ac7a0c6f312e58c2680d4bd0a943f9793fa8a8b3deda997795582e",
+      "body": "fn record_import(items: usize, applied: bool) {\n    tracing::info!(items, applied, \"inventory import\");\n}\n\nrecord_import(2, true);\n"
+    },
+    {
+      "id": "AP-K-B008",
+      "source": "70.Apendice-K-Servicio-y-cliente-HTTP.md",
+      "line": 212,
+      "tag": "text",
+      "sha256": "f2bfbd7fe98db517c9bedd45cf9800aee122f707a5d9854e50ca44850d95c39c",
+      "body": "2026-12-23T16:54:52.913862Z  INFO\n  request{method=PUT uri=/imports/lunes version=HTTP/1.1}:\n  stock_service::server: inventory import items=2 result=Applied\n"
+    },
+    {
+      "id": "AP-K-B009",
+      "source": "70.Apendice-K-Servicio-y-cliente-HTTP.md",
+      "line": 226,
+      "tag": "text",
+      "sha256": "bf60aa70e3fdc12e628fe5fc336febffdd8295ee8605449bbafc7a208f31b7f7",
+      "body": "http_requests_total{method=\"POST\",route=\"/items/{name}/withdrawals\",status=\"409\"} 2\nhttp_request_duration_seconds_bucket{le=\"0.005\"} 5\nhttp_request_duration_seconds_bucket{le=\"+Inf\"} 6\n"
+    },
+    {
+      "id": "AP-K-B010",
+      "source": "70.Apendice-K-Servicio-y-cliente-HTTP.md",
+      "line": 242,
+      "tag": "console",
+      "sha256": "57878a6aaf7ba59c296291c868c110aa1a38f311d39eb5d00835577e9fd97118",
+      "body": "cargo test -p stock-service --locked\n"
+    },
+    {
+      "id": "AP-L-B001",
+      "source": "71.Apendice-L-Rendimiento-con-medidas.md",
+      "line": 24,
+      "tag": "rust",
+      "sha256": "deea1ba9f5a2d9eba79cb0ac0cf06305718c3ad5300dfcac87d6b3b145f5f2b7",
+      "body": "use criterion::{Criterion, Throughput};\nuse rust_appendix_lab::data::{Limits, summarize};\nuse std::hint::black_box;\n\nfn import(criterion: &mut Criterion) {\n    let input = \"cable,7\\nadaptador,4\\n\".repeat(1_000);\n    let mut group = criterion.benchmark_group(\"import\");\n    group.throughput(Throughput::Bytes(input.len() as u64));\n    group.bench_function(\"baseline\", |bencher| {\n        bencher.iter(|| summarize(black_box(input.as_bytes()), Limits::default()));\n    });\n    group.finish();\n}\n"
+    },
+    {
+      "id": "AP-L-B002",
+      "source": "71.Apendice-L-Rendimiento-con-medidas.md",
+      "line": 44,
+      "tag": "console",
+      "sha256": "1d8a39b17e4b84c64838a966807f8e2fd8fffc735e9eaa8433cc85a8b22f1871",
+      "body": "cargo bench -p stock-perf --bench import --locked\n"
+    },
+    {
+      "id": "AP-L-B003",
+      "source": "71.Apendice-L-Rendimiento-con-medidas.md",
+      "line": 76,
+      "tag": "rust",
+      "sha256": "b0fd5270273ac8f61baa2c15dab3176f4111e68ed37390defe027fb11c303598",
+      "body": "use rayon::prelude::*;\n\nlet quantities: Vec<u64> = (1..=100_000).collect();\nlet sequential: u64 = quantities.iter().sum();\nlet parallel: u64 = quantities.par_iter().sum();\nassert_eq!(parallel, sequential);\n"
+    },
+    {
+      "id": "AP-L-B004",
+      "source": "71.Apendice-L-Rendimiento-con-medidas.md",
+      "line": 147,
+      "tag": "rust",
+      "sha256": "0aa2a933c2b636f017fbc3c763e33c89b4faf3bd45bf745e249107386a1f2c55",
+      "body": "fn count(bytes: &[u8]) -> usize {\n    #[cfg(target_arch = \"x86_64\")]\n    if std::arch::is_x86_feature_detected!(\"avx2\") {\n        // SAFETY: AVX2 support was checked on the previous line.\n        return unsafe { count_avx2(bytes) };\n    }\n    bytes.iter().filter(|&&byte| byte == b'\\n').count()\n}\n\n#[cfg(target_arch = \"x86_64\")]\n#[target_feature(enable = \"avx2\")]\nfn count_avx2(bytes: &[u8]) -> usize {\n    bytes.iter().filter(|&&byte| byte == b'\\n').count()\n}\n\nassert_eq!(count(b\"cable,7\\nadaptador,4\\n\"), 2);\n"
+    },
+    {
+      "id": "AP-L-B005",
+      "source": "71.Apendice-L-Rendimiento-con-medidas.md",
+      "line": 184,
+      "tag": "rust",
+      "sha256": "c92dfe32501e20e58a217a5b27d5bab72b8a1958ed95901887b8484f9ceadf8f",
+      "body": "#[cfg(target_arch = \"x86_64\")]\nfn wide_multiply(left: u64, right: u64) -> (u64, u64) {\n    let low;\n    let high;\n    // SAFETY: MUL reads the declared registers, writes RAX and RDX and\n    // does not touch memory or the stack.\n    unsafe {\n        std::arch::asm!(\n            \"mul {right}\",\n            right = in(reg) right,\n            inlateout(\"rax\") left => low,\n            lateout(\"rdx\") high,\n            options(pure, nomem, nostack),\n        );\n    }\n    (low, high)\n}\n\n#[cfg(target_arch = \"x86_64\")]\n{\n    let expected = u128::from(u64::MAX) * 7;\n    let (low, high) = wide_multiply(u64::MAX, 7);\n    assert_eq!(low, expected as u64);\n    assert_eq!(high, (expected >> 64) as u64);\n}\n"
+    },
+    {
+      "id": "AP-M-B001",
+      "source": "72.Apendice-M-Otros-destinos.md",
+      "line": 25,
+      "tag": "rust,no_run",
+      "sha256": "edefbe2ef45c2aa65bf49e5c323af3b20e770e08ddeff4c17ca6b56204be3bca",
+      "body": "use js_sys::Map;\nuse rust_appendix_lab::data::{Limits, summarize};\nuse wasm_bindgen::prelude::*;\n\n#[wasm_bindgen(js_name = summarizeInventory)]\npub fn summarize_inventory(text: &str) -> Result<Map, JsError> {\n    let totals = summarize(text.as_bytes(), Limits::default())?;\n    let result = Map::new();\n    for (name, quantity) in totals {\n        result.set(&JsValue::from(name), &JsValue::from(quantity));\n    }\n    Ok(result)\n}\n"
+    },
+    {
+      "id": "AP-M-B002",
+      "source": "72.Apendice-M-Otros-destinos.md",
+      "line": 49,
+      "tag": "toml",
+      "sha256": "edf7fa96ae7a0706d92e39187e7a0b02a5a9a9954512fb21384c608f7e2230c0",
+      "body": "[lib]\ncrate-type = [\"cdylib\", \"rlib\"]\n"
+    },
+    {
+      "id": "AP-M-B003",
+      "source": "72.Apendice-M-Otros-destinos.md",
+      "line": 58,
+      "tag": "console",
+      "sha256": "cc0777150ff7ff002a190ff1dfe6c0a290951133805be62444ca2f2cbb3c3dc8",
+      "body": "rustup target add wasm32-unknown-unknown --toolchain 1.95.0\ncargo install wasm-bindgen-cli --version 0.2.130 --locked\ncargo build -p stock-wasm --release --target wasm32-unknown-unknown --locked\nwasm-bindgen target/wasm32-unknown-unknown/release/stock_wasm.wasm --target nodejs --out-dir stock-wasm/pkg/node\nwasm-bindgen target/wasm32-unknown-unknown/release/stock_wasm.wasm --target web --out-dir stock-wasm/pkg/web\n"
+    },
+    {
+      "id": "AP-M-B004",
+      "source": "72.Apendice-M-Otros-destinos.md",
+      "line": 68,
+      "tag": "javascript",
+      "sha256": "d23dee730cfa8c4488fddbdcb74472d823eacc53f46cd3f809705a77dfbd6aea",
+      "body": "const { summarizeInventory } = require(\"../pkg/node/stock_wasm.js\");\n\nconst totals = summarizeInventory(\"cable,9007199254740993\\nadaptador,4\\ncable,1\\n\");\nconsole.log(totals.get(\"cable\"));\n"
+    },
+    {
+      "id": "AP-M-B005",
+      "source": "72.Apendice-M-Otros-destinos.md",
+      "line": 77,
+      "tag": "console",
+      "sha256": "0e2cc150678271859d14d8e1f508b9440b7682f7c2c68cf7f348fc6054207dff",
+      "body": "node --test stock-wasm/tests/inventory.test.cjs\n"
+    },
+    {
+      "id": "AP-M-B006",
+      "source": "72.Apendice-M-Otros-destinos.md",
+      "line": 83,
+      "tag": "console",
+      "sha256": "1f6e5af13d44dbf3623723c2a8349c38bbee5fca0b0136287a169c642c8d4cec",
+      "body": "python -m http.server 8000 --bind 127.0.0.1 --directory stock-wasm\n"
+    },
+    {
+      "id": "AP-M-B007",
+      "source": "72.Apendice-M-Otros-destinos.md",
+      "line": 102,
+      "tag": "rust,ignore",
+      "sha256": "7f144b72a2bf89dd24cc1002b0c4ac1836fd6c35bfc3a148849da5dfd8f22634",
+      "body": "create_exception!(stock_inventory, InventoryError, PyValueError);\n\n#[pyfunction]\nfn summarize(py: Python<'_>, text: &str) -> PyResult<BTreeMap<String, u64>> {\n    py.detach(|| summarize_inventory(text.as_bytes(), Limits::default()))\n        .map_err(|error| InventoryError::new_err(error.to_string()))\n}\n"
+    },
+    {
+      "id": "AP-M-B008",
+      "source": "72.Apendice-M-Otros-destinos.md",
+      "line": 124,
+      "tag": "console",
+      "sha256": "34980dd0f6342fb3129513de3b0bb16121e8b9afe313979ee3967267e47926b3",
+      "body": "cd stock-python\npython -m venv .venv\n"
+    },
+    {
+      "id": "AP-M-B009",
+      "source": "72.Apendice-M-Otros-destinos.md",
+      "line": 131,
+      "tag": "console",
+      "sha256": "0813f47fcb020ef221fdcb678064acd54d16e77931a3a29e77652634104389dc",
+      "body": "python -m pip install \"maturin>=1.9,<2\"\nmaturin develop --locked\npython tests/test_inventory.py\n"
+    },
+    {
+      "id": "AP-M-B010",
+      "source": "72.Apendice-M-Otros-destinos.md",
+      "line": 139,
+      "tag": "python",
+      "sha256": "d262b489df48d9395ee8264140046db1f0fd7136b5c45bb9cb20147a0e8003d7",
+      "body": "import stock_inventory\n\nprint(stock_inventory.summarize(\"cable,7\\nadaptador,4\\n\"))\n"
+    },
+    {
+      "id": "AP-M-B011",
+      "source": "72.Apendice-M-Otros-destinos.md",
+      "line": 145,
+      "tag": "text",
+      "sha256": "a6aacf74524eb58d6578b08adaa4c2dfe23faed779cadacac85a343c027d72fa",
+      "body": "{'adaptador': 4, 'cable': 7}\n"
+    },
+    {
+      "id": "AP-M-B012",
+      "source": "72.Apendice-M-Otros-destinos.md",
+      "line": 167,
+      "tag": "text",
+      "sha256": "a7b4e1238b3b2c89c32813d5cba39cb35dbed278761f2d2b2c67f5a937427be5",
+      "body": "MEMORY\n{\n  FLASH : ORIGIN = 0x00000000, LENGTH = 4M\n  RAM : ORIGIN = 0x20000000, LENGTH = 4M\n}\n"
+    },
+    {
+      "id": "AP-M-B013",
+      "source": "72.Apendice-M-Otros-destinos.md",
+      "line": 181,
+      "tag": "rust,ignore",
+      "sha256": "f26079a6b26bb7505ee318e5e0913e8f4ade1d5acbefc8a3f20918bf6ba653f6",
+      "body": "fn send(&mut self, byte: u8) -> Result<(), Busy> {\n    // SAFETY: `new` received exclusive access to a valid UART register block.\n    unsafe {\n        if self.register(STATE).read_volatile() & TRANSMIT_FULL != 0 {\n            return Err(Busy);\n        }\n        self.register(DATA).write_volatile(byte.into());\n    }\n    Ok(())\n}\n"
+    },
+    {
+      "id": "AP-M-B014",
+      "source": "72.Apendice-M-Otros-destinos.md",
+      "line": 200,
+      "tag": "rust,ignore",
+      "sha256": "97ee50c0dafa4ae2b4fdbb63f96c2f3d6edcfc1987766b3e01a6ea594f98c97e",
+      "body": "pub fn write_inventory(output: &mut impl fmt::Write, items: &[(&str, u32)]) -> fmt::Result {\n    for (name, quantity) in items {\n        writeln!(output, \"{name},{quantity}\")?;\n    }\n    Ok(())\n}\n"
+    },
+    {
+      "id": "AP-M-B015",
+      "source": "72.Apendice-M-Otros-destinos.md",
+      "line": 215,
+      "tag": "console",
+      "sha256": "85d31231e381aa1c57710f23e481ce49208b632cbd7ee388c553ad5e9507468b",
+      "body": "cd stock-firmware\ncargo test --lib --locked\nrustup target add thumbv7em-none-eabihf --toolchain 1.95.0\ncargo build --release --target thumbv7em-none-eabihf --locked\n"
+    },
+    {
+      "id": "AP-M-B016",
+      "source": "72.Apendice-M-Otros-destinos.md",
+      "line": 224,
+      "tag": "console",
+      "sha256": "19226041450e129bc8c2c228d4cc196bb9e7e85932eb339fbe5e5beaa83fff9e",
+      "body": "qemu-system-arm -M mps2-an386 -display none -monitor none -serial stdio -semihosting -kernel target/thumbv7em-none-eabihf/release/stock-firmware\n"
+    },
+    {
+      "id": "AP-M-B017",
+      "source": "72.Apendice-M-Otros-destinos.md",
+      "line": 228,
+      "tag": "text",
+      "sha256": "3e8be334972fc87d271ff27495f9012d643ce4991d27834e27441b08fb5976e8",
+      "body": "cable,7\nadaptador,4\n"
+    },
+    {
+      "id": "AP-M-B018",
+      "source": "72.Apendice-M-Otros-destinos.md",
+      "line": 235,
+      "tag": "bash",
+      "sha256": "254bd0e9e7025188abf8e41ef8682f7c30d73d1b2d98b31b50b10864b7c9df12",
+      "body": "qemu-system-arm -M mps2-an386 -display none -monitor none -serial stdio -semihosting \\\n  -kernel target/thumbv7em-none-eabihf/release/stock-firmware \\\n  | ../target/debug/stock low - --below 5\n"
+    },
+    {
+      "id": "AP-M-B019",
+      "source": "72.Apendice-M-Otros-destinos.md",
+      "line": 241,
+      "tag": "text",
+      "sha256": "e1a3be57278df53875a59f7cc12c0b77b2e5e7cf9806ae8a33a96f3466d21534",
+      "body": "adaptador,4\n"
     }
   ]
 }

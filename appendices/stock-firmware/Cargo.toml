@@ -1,0 +1,29 @@
+[package]
+name = "stock-firmware"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+license = "MIT"
+authors = ["Francisco M. Olmedo Bueno"]
+
+[dependencies]
+portable-core = { path = "../portable-core" }
+
+[target.'cfg(target_os = "none")'.dependencies]
+cortex-m = "0.7"
+cortex-m-rt = "0.7"
+cortex-m-semihosting = "0.6"
+panic-semihosting = { version = "0.7", features = ["exit"] }
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"
+
+[profile.release]
+debug = 2
+
+[workspace]
+members = ["."]

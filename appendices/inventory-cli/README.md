@@ -22,6 +22,9 @@ destination can still fail halfway. The program itself never overwrites a
 file. Shell redirection can overwrite files: never redirect to your input.
 PowerShell versions may also differ in their redirection encoding.
 
+The ZIP produced by `package.py` puts `inventory-cli` in `bin/` and the
+sample input in `inventory-cli/fixtures/`. The Windows executable ends in `.exe`.
+
 Ship the release executable (`.exe` on Windows), this README, the workspace
 MIT LICENSE and sample input. Compile on each supported platform and test on
 a clean machine. A Linux executable is not a Windows executable; C runtime

@@ -25,10 +25,17 @@ def digest(text: str) -> str:
 def extract() -> tuple[list[dict[str, object]], dict[str, str]]:
     entries = []
     corpora = {"lab/doctests.md": ["# Supplementary appendix examples", ""],
-               "portable-core/doctests.md": ["# Portable appendix examples", ""]}
+               "portable-core/doctests.md": ["# Portable appendix examples", ""],
+               "stock-cli/doctests.md": ["# Stock CLI examples", ""],
+               "stock-store/doctests.md": ["# Stock store examples", ""],
+               "stock-service/doctests.md": ["# Stock service examples", ""],
+               "stock-perf/doctests.md": ["# Stock performance examples", ""],
+               "stock-wasm/doctests.md": ["# Stock WebAssembly examples", ""]}
+    packages = {"G": "portable-core", "I": "stock-cli", "J": "stock-store",
+                "K": "stock-service", "L": "stock-perf", "M": "stock-wasm"}
     for path in sorted(DOCS.glob("*.Apendice-*.md")):
         letter = re.search(r"Apendice-([A-Z])-", path.name).group(1)
-        tests = corpora["portable-core/doctests.md" if letter == "G" else "lab/doctests.md"]
+        tests = corpora[f"{packages.get(letter, 'lab')}/doctests.md"]
         lines = path.read_text(encoding="utf-8").splitlines()
         opening = None
         count = 0
@@ -100,6 +107,7 @@ def main() -> int:
         if digest(listing["body"]) != listing["sha256"]:
             raise ValueError(f"Changed listing: {listing['id']}")
     commands = [
+        [sys.executable, "test_package.py"],
         ["cargo", "fmt", "--all", "--check"],
         ["cargo", "test", "--workspace", "--all-targets", "--locked"],
         ["cargo", "test", "--workspace", "--doc", "--locked"],
@@ -109,6 +117,10 @@ def main() -> int:
         ["cargo", "clippy", "-p", "portable-core", "--all-targets", "--all-features", "--locked", "--", "-D", "warnings"],
         ["cargo", "fmt", "--manifest-path", "fuzz/Cargo.toml", "--check"],
         ["cargo", "check", "--manifest-path", "fuzz/Cargo.toml", "--locked"],
+        ["cargo", "fmt", "--manifest-path", "stock-firmware/Cargo.toml", "--check"],
+        ["cargo", "test", "--manifest-path", "stock-firmware/Cargo.toml", "--lib", "--locked"],
+        ["cargo", "fmt", "--manifest-path", "stock-python/Cargo.toml", "--check"],
+        ["cargo", "clippy", "--manifest-path", "stock-python/Cargo.toml", "--locked", "--", "-D", "warnings"],
     ]
     checks = [run(args) for args in commands]
     report = {"platform": platform.platform(), "python": sys.version,
@@ -116,7 +128,9 @@ def main() -> int:
               "listings": len(manifest["listings"]),
               "rust_blocks": sum(item["tag"].split(",")[0] == "rust" for item in manifest["listings"]),
               "checks": checks, "ok": all(check["returncode"] == 0 for check in checks),
-              "not_run_by_this_command": ["OS installation", "Zed GUI", "Miri", "fuzzing", "cross targets"]}
+              "not_run_by_this_command": ["OS installation", "Zed GUI", "Miri", "fuzzing", "cross targets",
+                                          "WebAssembly runtime", "Python runtime", "firmware emulation",
+                                          "benchmarks", "dependency advisories"]}
     reports = ROOT / "reports"
     reports.mkdir(exist_ok=True)
     (reports / "verification.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

@@ -6,7 +6,7 @@ Este documento se genera desde `docs/` y alimenta `cargo test --doc`.
 
 ### `ch00-b001` — Preparación del entorno
 
-Source: `0.Introducción.md:212` · mode: `reference`
+Source: `0.Introducción.md:234` · mode: `reference`
 
 ```console
 rustc --version
@@ -19,7 +19,7 @@ cargo run
 
 ### `ch00-b002` — Preparación del entorno
 
-Source: `0.Introducción.md:229` · mode: `reference`
+Source: `0.Introducción.md:251` · mode: `reference`
 
 ```console
 cargo check
@@ -1938,7 +1938,7 @@ fn main() {
 }
 ```
 
-### `ch05-b011` — 5.6 El préstamo termina después de su último uso
+### `ch05-b011` — 5.6 Cuándo puede terminar un préstamo tras el último uso
 
 Source: `05.Borrowing.md:205` · mode: `run`
 
@@ -1956,7 +1956,7 @@ fn main() {
 }
 ```
 
-### `ch05-b012` — 5.6 El préstamo termina después de su último uso
+### `ch05-b012` — 5.6 Cuándo puede terminar un préstamo tras el último uso
 
 Source: `05.Borrowing.md:227` · mode: `compile_fail`
 
@@ -1972,7 +1972,7 @@ fn main() {
 }
 ```
 
-### `ch05-b013` — 5.6 El préstamo termina después de su último uso
+### `ch05-b013` — 5.6 Cuándo puede terminar un préstamo tras el último uso
 
 Source: `05.Borrowing.md:241` · mode: `run`
 
@@ -3130,7 +3130,7 @@ fn main() {
 }
 ```
 
-### `ch07-b005` — 7.5 La sintaxis `..source` mueve los campos que no son `Copy`
+### `ch07-b005` — 7.5 `..source` mueve los campos omitidos cuyo tipo no implementa `Copy`
 
 Source: `07.Structs-y-modelado-de-datos.md:152` · mode: `run`
 
@@ -3160,7 +3160,7 @@ fn main() {
 }
 ```
 
-### `ch07-b006` — 7.5 La sintaxis `..source` mueve los campos que no son `Copy`
+### `ch07-b006` — 7.5 `..source` mueve los campos omitidos cuyo tipo no implementa `Copy`
 
 Source: `07.Structs-y-modelado-de-datos.md:184` · mode: `compile_fail`
 
@@ -3814,7 +3814,7 @@ fn main() {
 }
 ```
 
-### `ch08-b006` — 8.6 Un `match` exhaustivo señala todo lo que debe cambiar
+### `ch08-b006` — 8.6 Cómo detecta el compilador los casos que faltan en un `match`
 
 Source: `08.Enums-y-tipos-algebraicos.md:170` · mode: `run`
 
@@ -3841,7 +3841,7 @@ fn main() {
 }
 ```
 
-### `ch08-b007` — 8.6 Un `match` exhaustivo señala todo lo que debe cambiar
+### `ch08-b007` — 8.6 Cómo detecta el compilador los casos que faltan en un `match`
 
 Source: `08.Enums-y-tipos-algebraicos.md:197` · mode: `compile_fail`
 
@@ -4393,7 +4393,7 @@ fn main() {
 }
 ```
 
-### `ch09-b008` — 9.5 Un identificador captura; no compara
+### `ch09-b008` — 9.5 Cuándo se crea una variable de patrón
 
 Source: `09.Pattern-matching-profundo.md:153` · mode: `run`
 
@@ -4411,7 +4411,7 @@ fn main() {
 }
 ```
 
-### `ch09-b009` — 9.5 Un identificador captura; no compara
+### `ch09-b009` — 9.5 Cuándo se crea una variable de patrón
 
 Source: `09.Pattern-matching-profundo.md:169` · mode: `run`
 
@@ -4627,7 +4627,7 @@ fn main() {
 }
 ```
 
-### `ch09-b018` — 9.12 El valor examinado determina qué puede hacerse con los datos
+### `ch09-b018` — 9.12 Leer, modificar o consumir un mensaje
 
 Source: `09.Pattern-matching-profundo.md:397` · mode: `run`
 
@@ -5792,7 +5792,7 @@ enum EmailError        conjunto cerrado; se conocen todos los casos
 Box<dyn DomainError>   conjunto abierto; se conocen las operaciones disponibles
 ```
 
-### `ch10a-b003` — A.2 Un conjunto abierto completo
+### `ch10a-b003` — A.2 Ejemplo completo de un conjunto abierto de errores
 
 Source: `10A.Anexo-errores-enum-vs-dyn-trait.md:56` · mode: `run`
 
@@ -5939,7 +5939,7 @@ fn main() {
 }
 ```
 
-### `ch10a-b008` — A.7 Dyn compatibility limita el diseño del trait
+### `ch10a-b008` — A.7 Cómo condiciona la compatibilidad con dyn el diseño del trait
 
 Source: `10A.Anexo-errores-enum-vs-dyn-trait.md:221` · mode: `compile_fail`
 
@@ -6192,7 +6192,7 @@ fn main() {
 }
 ```
 
-### `ch11-b002` — 11.2 Cada closure tiene un tipo único
+### `ch11-b002` — 11.2 Cada expresión de closure define un tipo propio
 
 Source: `11.Closures.md:38` · mode: `run`
 
@@ -6588,7 +6588,7 @@ fn main() {
 }
 ```
 
-### `ch11-b021` — 11.19 Lifetimes de closures prestadas
+### `ch11-b021` — 11.19 Lifetimes de las closures que toman datos prestados
 
 Source: `11.Closures.md:480` · mode: `run`
 
@@ -7038,7 +7038,7 @@ fn main() {
 }
 ```
 
-### `ch12-b015` — 12.12 `collect` sobre `Result` se detiene ante el primer error
+### `ch12-b015` — 12.12 `collect` se detiene en el primer error al construir un `Result` con un vector
 
 Source: `12.Iteradores.md:279` · mode: `run`
 
@@ -9174,7 +9174,7 @@ fn main() {
 }
 ```
 
-### `ch16-b002` — 16.2 Sin restricciones, el cuerpo debe servir para cualquier `T`
+### `ch16-b002` — 16.2 Qué permite un parámetro `T` sin restricciones explícitas
 
 Source: `16.Genéricos-y-monomorfización.md:43` · mode: `compile_fail`
 
@@ -9192,7 +9192,7 @@ fn largest<T>(values: &[T]) -> Option<&T> {
 fn main() {}
 ```
 
-### `ch16-b003` — 16.2 Sin restricciones, el cuerpo debe servir para cualquier `T`
+### `ch16-b003` — 16.2 Qué permite un parámetro `T` sin restricciones explícitas
 
 Source: `16.Genéricos-y-monomorfización.md:59` · mode: `run`
 
@@ -9858,7 +9858,7 @@ fn main() {
 }
 ```
 
-### `ch17-b013` — 17.12 El compilador impide que coexistan dos elementos prestados
+### `ch17-b013` — 17.12 Por qué este iterador solo presta un elemento a la vez
 
 Source: `17.Associated-types-y-GATs.md:401` · mode: `compile_fail`
 
@@ -10555,7 +10555,7 @@ fn main() {
 }
 ```
 
-### `ch19-b005` — 19.7 Por qué un método genérico no cabe en la vtable
+### `ch19-b005` — 19.7 Por qué un método con parámetros de tipo propios no cabe en la vtable
 
 Source: `19.Trait-objects-y-dispatch-dinámico.md:248` · mode: `compile_fail`
 
@@ -10571,7 +10571,7 @@ fn use_dynamic(_encoder: &dyn Encoder) {}
 fn main() {}
 ```
 
-### `ch19-b006` — 19.7 Por qué un método genérico no cabe en la vtable
+### `ch19-b006` — 19.7 Por qué un método con parámetros de tipo propios no cabe en la vtable
 
 Source: `19.Trait-objects-y-dispatch-dinámico.md:262` · mode: `run`
 
@@ -11421,7 +11421,7 @@ use std::cell::RefCell;
 let names = RefCell::new(vec![String::from("Ada")]);
 
 let reader = names.borrow();
-let writer = names.borrow_mut(); // panic: already borrowed: BorrowMutError
+let writer = names.borrow_mut(); // panic: RefCell already borrowed
 println!("{}", reader.len());
 ```
 
@@ -12190,7 +12190,7 @@ mod percentages {
 fn main() {
     let p = percentages::Percentage(150);
 }
-// error[E0603]: cannot initialize a tuple struct which contains private fields
+// error[E0603]: tuple struct constructor `Percentage` is private
 ```
 
 ### `ch25-b013` — 25.9 Privacidad y construcción
@@ -12445,7 +12445,7 @@ Source: `27.Cargo-features-targets-y-profiles.md:65` · mode: `run`
 fn main() {
     // Vigilar este archivo como entrada del script:
     println!("cargo::rerun-if-changed=schema/catalog.proto");
-    // Hacer que esta constante esté disponible al compilar la crate:
+    // Definir esta variable de entorno al compilar la crate:
     println!("cargo::rustc-env=CATALOG_SCHEMA_VERSION=3");
 }
 ```
@@ -13388,7 +13388,7 @@ Source: `31.Send-y-Sync.md:152` · mode: `reference`
 
 ```text
 thread::spawn  exige F: Send + 'static   (el hilo puede sobrevivir a quien lo crea)
-scope.spawn    exige F: Send + 'scope    (el hilo termina antes de salir del ámbito)
+scope.spawn    exige F: Send + 'scope    (la closure termina antes de salir del ámbito)
 ```
 
 ### `ch31-b009` — 31.7 Condiciones en las APIs
@@ -14443,7 +14443,7 @@ fn examples() {
 }
 ```
 
-### `ch40-b006` — 40.6 El préstamo dura hasta que se destruye el `Future`
+### `ch40-b006` — 40.6 El préstamo puede durar hasta que se destruye el `Future`
 
 Source: `40.Async-closures-y-AsyncFn.md:125` · mode: `compile_fail`
 
@@ -15557,7 +15557,7 @@ assert_eq!(RecordTag::try_from(2), Ok(RecordTag::Order));
 assert_eq!(RecordTag::try_from(99), Err(99));
 ```
 
-### `ch46-b006` — 46.10 Las enums con datos son uniones etiquetadas
+### `ch46-b006` — 46.10 Representaciones con etiqueta explícita para enums con datos
 
 Source: `46.Layout-alignment-padding-y-repr.md:193` · mode: `run`
 
@@ -16600,7 +16600,7 @@ targets = ["wasm32-unknown-unknown"]
 
 ## 52.Rustc-MIR-LLVM-y-toolchain
 
-### `ch52-b001` — 52.8 Movimientos, destrucciones y rutas de recuperación
+### `ch52-b001` — 52.8 Movimientos, destrucciones y rutas de limpieza
 
 Source: `52.Rustc-MIR-LLVM-y-toolchain.md:92` · mode: `run`
 
@@ -16875,7 +16875,7 @@ fn main() {
 }
 ```
 
-### `ch53-b007` — 53.15 Características aditivas y unificación
+### `ch53-b007` — 53.15 Features aditivas y unificación
 
 Source: `53.Diseño-de-librerías-idiomáticas.md:308` · mode: `parse`
 
@@ -17218,7 +17218,7 @@ Source: `55.Lectura-de-crates-de-alta-calidad.md:439` · mode: `reference`
 ```text
 Pregunta y criterio de cierre:
 Versión / commit / suma de comprobación:
-Toolchain / plataforma / características:
+Toolchain / plataforma / features:
 Promesa pública y enlace:
 Grafo relevante:
 Recorrido de la operación:

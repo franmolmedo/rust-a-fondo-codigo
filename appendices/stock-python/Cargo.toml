@@ -1,0 +1,24 @@
+[package]
+name = "stock-python"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+license = "MIT"
+authors = ["Francisco M. Olmedo Bueno"]
+
+[lib]
+name = "stock_inventory"
+crate-type = ["cdylib"]
+test = false
+doc = false
+
+[dependencies]
+pyo3 = { version = "0.30", features = ["abi3-py311"] }
+rust-appendix-lab = { path = "../lab" }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[workspace]
+members = ["."]

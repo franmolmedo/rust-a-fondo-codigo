@@ -76,11 +76,11 @@ def main() -> None:
     build_info = {"version": version, "platform": platform.platform(),
                   "rustc": compiler,
                   "cargo_lock_sha256": hashlib.sha256((ROOT / "Cargo.lock").read_bytes()).hexdigest(),
-                  "binaries_sha256": {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in binaries},
+                  "binaries_sha256": {f"bin/{path.name}": hashlib.sha256(path.read_bytes()).hexdigest() for path in binaries},
                   "scope": "Native teaching build; not signed, not installed or tested on a clean machine"}
     with zipfile.ZipFile(destination, "x", compression=zipfile.ZIP_DEFLATED) as archive:
         for binary in binaries:
-            archive.write(binary, binary.name)
+            archive.write(binary, f"bin/{binary.name}")
         archive.write(ROOT / "LICENSE", "LICENSE")
         archive.write(ROOT / "Cargo.lock", "Cargo.lock")
         for package in ("inventory-cli", "sum-service"):

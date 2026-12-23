@@ -91,7 +91,7 @@ Los dos scripts ejecutan también la verificación nativa de los apéndices.
 ## Segunda edición (v2)
 
 Esta rama incluye los ejemplos corregidos y las pruebas de regresión de la
-segunda edición, los [laboratorios de los apéndices A–G](appendices/README.md)
+segunda edición, los [laboratorios de los apéndices A–M](appendices/README.md)
 y el [workspace del capítulo 26](fixtures/chapter26-workspace/README.md).
 Se mantienen los identificadores de capítulos y soluciones. Los apéndices
 tienen su propio workspace de Cargo, archivo de dependencias fijadas,
@@ -145,7 +145,7 @@ literalmente los bloques publicados.
 ```text
 .
 ├── solutions/         soluciones, katas y proyectos con tests
-├── appendices/        laboratorios y aplicaciones independientes de A–G
+├── appendices/        laboratorios y aplicaciones independientes de A–M
 ├── fixtures/          workspace completo del capítulo 26
 ├── listings/          un archivo por bloque publicado en el libro
 ├── doctests/          harness de documentación y compile_fail

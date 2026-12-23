@@ -1,6 +1,6 @@
 Pregunta y criterio de cierre:
 Versión / commit / suma de comprobación:
-Toolchain / plataforma / características:
+Toolchain / plataforma / features:
 Promesa pública y enlace:
 Grafo relevante:
 Recorrido de la operación:

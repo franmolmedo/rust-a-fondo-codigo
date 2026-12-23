@@ -24,8 +24,8 @@ the provided client. Client exits: 0 for OK, 1 for protocol/transport failure,
 on stderr, without logging request bodies.
 
 Default resource limits: 16 supervised tasks, 128 request bytes including LF,
-five seconds for the entire admitted connection, and two seconds shutdown
-grace. A full service closes excess accepted sockets without starting more
+five seconds from the start of each connection task, and a two-second
+shutdown grace period. A full service closes excess sockets without starting more
 tasks. The OS socket backlog is separate. The bounded frame reader may
 consume one extra byte to detect overflow. This is NOT a persistent framing
 API: any read-ahead is discarded when the one-request connection ends.
@@ -41,6 +41,9 @@ Do not expose this teaching service to the Internet. Tests use ephemeral
 loopback ports and test requests, malformed input, limits, deadlines, graceful
 completion, cancellation and the actual client executable. Manual Ctrl+C
 delivery is a separate platform/UI check.
+
+The ZIP produced by `package.py` puts `sum-server` and `sum-client` in `bin/`.
+The Windows executables end in `.exe`.
 
 Ship both native release executables with this README and the workspace MIT
 LICENSE. Verify each OS build on a clean machine before public distribution.

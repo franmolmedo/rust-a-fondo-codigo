@@ -90,7 +90,7 @@ Both launchers also run the appendix workspace's native verification.
 ## Second edition (v2)
 
 This branch includes the corrected examples and regression tests for the
-second edition, plus the [appendix labs A–G](appendices/README.md) and the
+second edition, plus the [appendix labs A–M](appendices/README.md) and the
 [chapter 26 workspace](fixtures/chapter26-workspace/README.md). Existing
 chapter and solution identifiers remain unchanged. The appendix labs have
 their own Cargo workspace, lockfile, doctests, and verification script.
@@ -143,7 +143,7 @@ published code blocks verbatim.
 ```text
 .
 ├── solutions/         solutions, katas, and projects with tests
-├── appendices/        independent labs and applications for appendices A–G
+├── appendices/        independent labs and applications for appendices A–M
 ├── fixtures/          complete chapter 26 workspace
 ├── listings/          one file for each code block published in the book
 ├── doctests/          documentation harness and compile_fail cases

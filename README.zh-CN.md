@@ -89,7 +89,7 @@ cargo test --workspace --all-targets --all-features --locked
 ## 第二版（v2）
 
 本分支包含第二版修正后的示例和回归测试，以及
-[附录 A–G 实验](appendices/README.md)和
+[附录 A–M 实验](appendices/README.md)和
 [第26章工作区](fixtures/chapter26-workspace/README.md)。
 已有章节及解答的标识符保持不变。附录拥有独立的 Cargo 工作区、
 锁定文件、doctest 和验证脚本。
@@ -137,7 +137,7 @@ cargo test -p course-solutions projects
 ```text
 .
 ├── solutions/         带测试的解答、kata 和项目
-├── appendices/        附录 A–G 的独立实验与应用程序
+├── appendices/        附录 A–M 的独立实验与应用程序
 ├── fixtures/          第26章的完整工作区
 ├── listings/          书中每个代码块对应一个文件
 ├── doctests/          文档测试及 compile_fail 用例

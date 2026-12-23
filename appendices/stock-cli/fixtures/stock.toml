@@ -1,0 +1,5 @@
+format = "json"
+low_stock = 6
+
+[limits]
+distinct_items = 100

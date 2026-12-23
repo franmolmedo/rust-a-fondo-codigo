@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Inventory</title>
+  </head>
+  <body>
+    <label>Inventory file <input id="file" type="file" accept=".csv,text/csv"></label>
+    <pre id="output"></pre>
+    <script type="module">
+      import init, { summarizeInventory } from "../pkg/web/stock_wasm.js";
+
+      await init();
+      const input = document.querySelector("#file");
+      const output = document.querySelector("#output");
+      input.addEventListener("change", async () => {
+        const file = input.files[0];
+        if (!file) return;
+        try {
+          const totals = summarizeInventory(await file.text());
+          output.textContent = [...totals].map(([name, quantity]) => `${name}: ${quantity}`).join("\n");
+        } catch (error) {
+          output.textContent = error.message;
+        }
+      });
+    </script>
+  </body>
+</html>

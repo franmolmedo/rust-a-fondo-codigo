@@ -1,5 +1,31 @@
 # Appendix verification record
 
+## Appendices H–M, recorded on 2026-12-23
+
+Host: Windows 11 x86_64, Rust 1.95.0, Python 3.12.1.
+
+- The manifest now holds 143 listings. Of 49 Rust blocks, three in appendix M
+  are marked `ignore`; each is an exact excerpt of a file compiled elsewhere.
+- The workspace dependencies were updated because of RUSTSEC-2026-0386 in
+  Tokio 1.53.1 and a withdrawn `pin-project-lite` version. `cargo deny check`
+  passed afterwards against the advisory database of that day.
+
+| Check | Observed result |
+| --- | --- |
+| `python verify.py` | Passed, including the new packages, the host tests of the firmware library and Clippy for the Python module. |
+| `python advanced.py --cross` | The WebAssembly module and the firmware image also built for their targets. |
+| `stock-wasm` | Both Node.js tests passed on Node 24. The example page handled a valid and an invalid file in headless Chrome. |
+| `stock-python` | The three tests passed on CPython 3.12 for Windows with maturin 1.17.0. |
+| `stock-firmware` | The release image printed the expected records in QEMU 9.2.4 (`mps2-an386`), and `stock` read them. |
+| `stock-perf` | Criterion measurements were taken on a Ryzen 9 9950X. Runs with and without LTO were alternated three times and showed no measurable difference. |
+
+Not established: Linux execution of these packages, the updated GitHub Actions
+workflow, other browsers or Python versions, physical boards, exposure of the
+HTTP service to a network, and separate licence review of the dependencies of
+`stock-python` and `fuzz`.
+
+## Archived checks for A–G
+
 Editorial checks recorded on 2026-09-07. Native checks repeated in the
 standalone public-code checkout on 2026-09-08, without the manuscript.
 This report covers the supplementary A–G workspace, not the main book's

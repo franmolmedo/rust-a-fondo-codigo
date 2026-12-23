@@ -53,6 +53,14 @@ def main() -> int:
         for features in ([], ["--features", "alloc"]):
             checks.append(check(["cargo", "+1.95.0", "build", "-p", "portable-core", "--lib",
                                  "--target", "thumbv7em-none-eabihf", "--locked", *features]))
+        checks.append(check(["cargo", "+1.95.0", "build", "-p", "stock-wasm", "--release",
+                             "--target", "wasm32-unknown-unknown", "--locked"]))
+        checks.append(check(["cargo", "+1.95.0", "clippy", "--manifest-path",
+                             "stock-firmware/Cargo.toml", "--release", "--target",
+                             "thumbv7em-none-eabihf", "--locked", "--", "-D", "warnings"]))
+        checks.append(check(["cargo", "+1.95.0", "build", "--manifest-path",
+                             "stock-firmware/Cargo.toml", "--release", "--target",
+                             "thumbv7em-none-eabihf", "--locked"]))
     report = {"platform": platform.platform(), "nightly": NIGHTLY, "checks": checks,
               "ok": bool(checks) and all(item["ok"] for item in checks)}
     directory = ROOT / "reports"

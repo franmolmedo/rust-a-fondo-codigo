@@ -91,7 +91,7 @@ cargo test --workspace --all-targets --all-features --locked
 ## 第2版（v2）
 
 このブランチには、第2版の修正済みサンプルと回帰テストに加え、
-[付録 A–G のラボ](appendices/README.md)と
+[付録 A–M のラボ](appendices/README.md)と
 [第26章のワークスペース](fixtures/chapter26-workspace/README.md)を収録しています。
 既存の章と解答の識別子は変更していません。付録には独立した Cargo
 ワークスペース、ロックファイル、doctest、検証スクリプトがあります。
@@ -142,7 +142,7 @@ cargo test -p course-solutions projects
 ```text
 .
 ├── solutions/         テスト付きの解答、kata、プロジェクト
-├── appendices/        付録 A–G の独立したラボとアプリケーション
+├── appendices/        付録 A–M の独立したラボとアプリケーション
 ├── fixtures/          第26章の完全なワークスペース
 ├── listings/          本書に掲載したコードブロックごとのファイル
 ├── doctests/          ドキュメント用 harness と compile_fail ケース
